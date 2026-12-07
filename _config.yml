@@ -3,7 +3,7 @@ tagline: Toyohashi University of Technology
 description: >-
   koh11235813のホームページ
 
-url: "https://koh11235813.github.io"
+url: "https://kinoko1943.org"
 baseurl: ""
 
 lang: ja-JP
@@ -92,6 +92,9 @@ defaults:
       layout: page
       permalink: /:title/
 
+include:
+  - _headers
+
 exclude:
   - "*.gem"
   - "*.gemspec"
@@ -101,6 +104,8 @@ exclude:
   - vendor
   - Source
   - Build
+  - content
+  - scripts
   - ".bundle"
   - CLAUDE.md
   - .claude
