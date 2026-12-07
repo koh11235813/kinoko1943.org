@@ -7,9 +7,10 @@ GEMINI.md
 .jekyll-metadata
 .bundle/
 vendor/
-Gemfile.lock
 
-# Build artifacts (NOT docs/ - that's the GitHub Pages source)
+# Build output (built in CI by scripts/build.rb)
 .sass-cache/
+docs/
+_posts/
 # Cloudflare Workers
 .wrangler/

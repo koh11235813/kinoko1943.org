@@ -5,33 +5,36 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Build & Development Commands
 
 ```bash
-# Install Ruby dependencies
+# Requirements: Ruby (bundler), typst 0.15+, pandoc 3.9+
 bundle install
 
-# Build site to docs/ directory
-bundle exec jekyll build
+# Full build into docs/ (Typst -> _posts/ -> Jekyll -> Markdown copies + llms.txt)
+ruby scripts/build.rb
 
 # Local development server (http://localhost:4000)
-bundle exec jekyll serve
+ruby scripts/build.rb --posts && bundle exec jekyll serve
 ```
 
-The site builds to `docs/` (configured in `_config.yml` as `destination: docs`). This directory is the GitHub Pages source and must be committed after building.
+`docs/` and `_posts/` are build output and are gitignored. GitHub Actions (`.github/workflows/deploy-workers.yml`) builds on every push and PR, and deploys `docs/` to Cloudflare Workers (https://kinoko1943.org) on pushes to `main`.
 
 ## Architecture
 
-This is a Jekyll static site using the **jekyll-theme-chirpy ~7.3** theme, published to https://koh11235813.github.io.
+This is a Jekyll static site using the **jekyll-theme-chirpy ~7.5.0** theme, served by Cloudflare Workers at https://kinoko1943.org.
 
 ### Key Directories
 
 | Path | Purpose |
 |------|---------|
-| `_posts/` | Blog posts (Jekyll standard, `YYYY-MM-DD-title.md`) |
+| `content/posts/` | Blog posts in Typst (`YYYY-MM-DD-slug.typ`) — the source of truth |
+| `_posts/` | **Generated** from `content/posts/` by `scripts/build.rb`, gitignored |
+| `scripts/` | `build.rb` (build pipeline) and `markdown.lua` (pandoc filter) |
 | `_tabs/` | Static pages (articles archive, etc.) |
 | `_includes/` | Chirpy theme HTML component overrides |
 | `_sass/` | SCSS overrides (fonts, themes) |
 | `_data/origin/cors.yml` | External CDN resource definitions |
 | `assets/` | Static assets (images, CSS, JS) |
-| `docs/` | **Compiled output** — GitHub Pages source, must be committed |
+| `docs/` | **Compiled output**, gitignored; deployed by CI |
+| `_headers` | Security and content-type headers for Cloudflare Workers static assets |
 | `Source/` | Staging area for articles (excluded from Jekyll build) |
 | `Build/` | Pre-compiled HTML from Source/ (excluded from Jekyll build) |
 
@@ -45,21 +48,24 @@ This is a Jekyll static site using the **jekyll-theme-chirpy ~7.3** theme, publi
 
 ### Adding a Blog Post
 
-Create `_posts/YYYY-MM-DD-title.md` with frontmatter:
+Create `content/posts/YYYY-MM-DD-slug.typ`. The slug becomes the URL (`/posts/slug/`). Start it with the front matter as Typst metadata:
 
-```yaml
----
-title: Post Title
-date: YYYY-MM-DD HH:MM:SS +0900
-author: kinoko1943
-layout: post
-categories: [Category]
-toc: true
-comments: false
----
+```typst
+#metadata((
+  title: "Post Title",
+  date: "YYYY-MM-DD HH:MM:SS +0900",
+  author: "kinoko1943",
+  categories: ("Category",),
+)) <frontmatter>
+
+== First section
 ```
 
-After writing, run `bundle exec jekyll build` and commit the updated `docs/`.
+Write the body in plain Typst markup (headings, lists, `#link`, `#image("/assets/img/x.png", alt: "...")`, raw blocks, `#table`, `#quote(block: true)`). pandoc converts it to Markdown, so stick to constructs pandoc understands; layout functions and packages are not rendered. Push or open a PR and CI builds it.
+
+### Markdown for AI agents
+
+`scripts/build.rb` writes each post as Markdown to `/posts/<slug>/index.md` and an index to `/llms.txt`.
 
 ### Source/Build Pipeline
 

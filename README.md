@@ -11,7 +11,7 @@ https://koh11235813.github.io
 | 対象 | ライセンス |
 |------|-----------|
 | ソースコード（`_includes/`, `_layouts/`, `_sass/`, `assets/css/`, `assets/js/` など） | [MIT License](LICENSE) |
-| 記事本文・画像（`_posts/`, `_tabs/`, `assets/img/`） | [CC BY 4.0](LICENSE-CONTENT) |
+| 記事本文・画像（`content/posts/`, `_tabs/`, `assets/img/`） | [CC BY 4.0](LICENSE-CONTENT) |
 
 テーマとして [jekyll-theme-chirpy](https://github.com/cotes2020/jekyll-theme-chirpy)
 (Copyright (c) 2019 Cotes Chung, MIT License) を使用しており，
