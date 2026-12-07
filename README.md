@@ -2,7 +2,7 @@
 
 自分の別ハンドルkinoko1943のホームページのソースコードとビルド済みのものです
 
-https://koh11235813.github.io
+https://kinoko1943.org
 
 ## ライセンス
 
