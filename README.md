@@ -1,6 +1,6 @@
 # kinoko1943 Home Page Source
 
-自分の別ハンドルkinoko1943のホームページのソースコードとビルド済みのものです
+自分の別ハンドルkinoko1943のホームページのソースコードです（ビルドとデプロイはGitHub Actionsで行います）
 
 https://kinoko1943.org
 
