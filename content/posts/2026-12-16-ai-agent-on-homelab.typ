@@ -70,6 +70,8 @@ BIOSの画面をシリアルポートで見るには`Console Redirection` のBIO
 
 #image("/assets/img/homelab-agent-bios-console.jpg", alt: "BIOS")
 
+#image("/assets/img/homelab-agent-bios.jpg", alt: "BIOS American Megatrends")
+
 claude も見えるようにするためにtmux セッションを作ってログインしました。
 
 == Proxmox VE を入れる
@@ -263,6 +265,9 @@ sudo loginctl enable-linger $USER
 
 #image("/assets/img/homelab-agent-memos-check.jpg", alt: "memOS check")
 
+内部モデルにはopenrouter/deepseek-v4.1-flash を使っています。opencode Go では出力にjsonを強制できないっぽいです。
+
+
 == Cloudflare Tunnel と Access で外に出す
 <cloudflare-tunnel-と-access-で外に出す>
 外出先のブラウザーから dsh を開けるようにするため、ルーターにポートの転送を作らずに外へ公開する構成を採りました。使ったのは Cloudflare Tunnel です。Cloudflare Tunnel は、自宅の側から Cloudflare に向けて接続を張り、その接続の中を外からの要求が戻ってくる仕組みです。自宅の側で待ち受けるポートを外に開けずに済みます。
@@ -325,11 +330,9 @@ sequenceDiagram
   D-->>B: 画面と API
 ```
 
-Cloudflare のログインを通すのであれば、dsh 自身の起動
+Cloudflare のログインを通すのであれば、dsh 自身の起動URLは要らないので消そうと思いましたが、これは消せませんでした。
 
-もっとも、無くさない理由もあります。Access が守るのは `dsh.k13a.org` を通る経路だけです。VM の中の `127.0.0.1:3080` には、エージェント自身が bash から `curl` で届いてしまいます。そこを守っているのは dsh の認証だけです。
-
-そこで認証を切る代わりに、cookie の寿命を延ばしました。`cordis.patch.yml` の接続の行に `cookieMaxAgeDays: 365` と書きます。既定は 30 日です。cookie の署名鍵は保存されるため、dsh を再起動しても cookie は有効なまま残ります。token 付きの URL を開くのは、新しいブラウザーで使い始める 1 回だけで済むようになりました。
+ただ、Cloudflare Access が守ってくれるのはインターネットからの経路だけで、VM の中やVPN越しにアクセスされると届いてしまうのと(そうなってたら終わりですが...) dsh 自身からも認証なしならフリーでアクセスできます。それを守るためにも少し手間ですがDiscord Webhook での認証URL配信にしています。
 
 == エージェントを家の LAN から切り離す
 <エージェントを家の-lan-から切り離す>
@@ -397,7 +400,9 @@ dsh に arXiv の URL を渡すと、論文を段落ごとに日本語に訳し�
 
 dsh は MCP の子プロセスに、名前に `KEY` を含む環境変数を渡さないため、翻訳 API の key が届きませんでした。これは子プロセスの側で `.env` を読むようにして回避しました。
 
-HTML は `/tmp/arxiv.<id>.html` に生成されます。`/tmp` は tmpfs なので VM の再起動や systemd-tmpfiles の定期掃除で削除されます。場所を変えることも考えましたが、掃除する手間も増えてしまうのでこのままにしています。翻訳・RAGは\<どこにのこるの?\> ページ自体は数秒で作り直せます。
+#image("/assets/img/homelab-agent-sarashina-arxiv-mcp.jpeg", alt: "sarashina-arxiv-mcp")
+
+HTML は `/tmp/arxiv.<id>.html` に生成されます。`/tmp` は tmpfs なので VM の再起動や systemd-tmpfiles の定期掃除で削除されます。場所を変えることも考えましたが、掃除する手間も増えてしまうのでこのままにしています。翻訳・RAGは`~/.cache/sarashina-client` に残るので、ページ自体は数秒で作り直せます。
 
 === Web 取得・検索
 <web-取得検索>
@@ -413,7 +418,7 @@ dsh には決めた時間に新しいセッションか元のセッションか�
 
 `paru -Syu` はsystemd でも良いかもしれないですが、コケると怖いのでやらせています。
 
-メールチェックは最初はIMAP3 直読み(キモい) でしていましたが、今はIMAPサーバーを持たせてコピーも取らせています。#link("https://eng-blog.iij.ad.jp/archives/38324")[いつでも Gmail から脱出できるようにメールをバックアップしておく] の記事を読ませたらすぐできます。
+メールチェックは最初はIMAP3 直読み(キモい) でしていましたが、今はIMAPサーバーを持たせてコピーも取らせています。#link("https://eng-blog.iij.ad.jp/archives/38324")[いつでも Gmail から脱出できるようにメールをバックアップしておく] の記事を参考にしました。
 
 == おわりに
 <おわりに>
