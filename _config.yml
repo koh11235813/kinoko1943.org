@@ -103,7 +103,6 @@ exclude:
   - LICENSE-CONTENT
   - vendor
   - Source
-  - Build
   - content
   - scripts
   - ".bundle"
