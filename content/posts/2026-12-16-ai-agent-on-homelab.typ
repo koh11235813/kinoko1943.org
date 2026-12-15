@@ -70,7 +70,7 @@ BIOSの画面をシリアルポートで見るには`Console Redirection` のBIO
 
 #image("/assets/img/homelab-agent-bios-console.jpg", alt: "BIOS")
 
-#image("/assets/img/homelab-agent-bios.jpg", alt: "BIOS American Megatrends")
+#image("/assets/img/homelab-agent-bios.jpeg", alt: "BIOS American Megatrends")
 
 claude も見えるようにするためにtmux セッションを作ってログインしました。
 
