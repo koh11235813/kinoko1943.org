@@ -1,7 +1,6 @@
 MIT License
 
 Copyright (c) 2026 koh11235813
-Portions Copyright (c) 2019 Cotes Chung
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -23,26 +22,11 @@ SOFTWARE.
 
 ---
 
-This project includes files derived from jekyll-theme-chirpy
+The look of the site (the colour palette and proportions in site/theme.css
+and site/site.css) was tuned with reference to jekyll-theme-chirpy
 (https://github.com/cotes2020/jekyll-theme-chirpy), Copyright (c) 2019 Cotes
-Chung, licensed under the MIT License. The following files are copied from or
-based on that project:
-
-  _includes/footer.html
-  _includes/favicons.html
-  _includes/js-selector.html
-  _includes/sidebar.html
-  _includes/topbar.html
-  _layouts/default.html
-  _layouts/home.html
-  _sass/abstracts/_variables.scss
-  _sass/themes/_dark.scss
-  _sass/themes/_light.scss
-  assets/css/jekyll-theme-chirpy.scss
-  _data/origin/cors.yml
-
-The generated site under docs/ also contains assets derived from the same
-project.
+Chung, licensed under the MIT License. No file of that project is included
+in this repository.
 
 Note: this MIT License applies to the source code of this repository. The
 written content of the site is licensed separately. See LICENSE-CONTENT.

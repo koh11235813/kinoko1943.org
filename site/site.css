@@ -1,0 +1,136 @@
+/* The tunable look lives in theme.css (edited with scripts/dev.py); these are layout constants. */
+:root {
+  color-scheme: dark;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 3rem;
+}
+[data-theme="light"] { color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: var(--space-5); }
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--body-color);
+  font-family: var(--body-font);
+  font-size: var(--body-size);
+  font-weight: var(--body-weight);
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-letter-spacing);
+}
+main p { margin: var(--body-before) 0 var(--body-after); }
+a { color: var(--link-color); text-decoration: underline; text-decoration-color: var(--link-underline); text-underline-offset: var(--link-underline-offset); }
+a:hover { text-decoration-color: currentColor; }
+h1 { font: var(--title-weight) var(--title-size)/var(--title-line-height) var(--title-font); letter-spacing: var(--title-letter-spacing); color: var(--title-color); text-align: var(--title-align); margin: var(--title-before) 0 var(--title-after); }
+h2 { font: var(--h2-weight) var(--h2-size)/var(--h2-line-height) var(--h2-font); letter-spacing: var(--h2-letter-spacing); color: var(--h2-color); text-align: var(--h2-align); margin: var(--h2-before) 0 var(--h2-after); }
+h3 { font: var(--h3-weight) var(--h3-size)/var(--h3-line-height) var(--h3-font); letter-spacing: var(--h3-letter-spacing); color: var(--h3-color); text-align: var(--h3-align); margin: var(--h3-before) 0 var(--h3-after); }
+h4, h5, h6 { font: var(--h4-weight) var(--h4-size)/var(--h4-line-height) var(--h4-font); letter-spacing: var(--h4-letter-spacing); color: var(--h4-color); text-align: var(--h4-align); margin: var(--h4-before) 0 var(--h4-after); }
+img { max-width: 100%; height: auto; border-radius: var(--page-image-radius); }
+blockquote {
+  margin: var(--quote-before) 0 var(--quote-after); padding: var(--quote-padding);
+  border-left: var(--quote-border-width) solid var(--quote-border);
+  background: var(--quote-bg); color: var(--quote-color);
+  font-family: var(--quote-font); font-size: var(--quote-size); line-height: var(--quote-line-height);
+}
+
+/* code */
+code { font-family: var(--code-font); font-size: var(--code-size); }
+:not(pre) > code { background: var(--code-bg); color: var(--code-color); padding: var(--code-padding); border-radius: var(--code-radius); overflow-wrap: anywhere; }
+pre { background: var(--pre-bg); color: var(--pre-color); padding: var(--pre-padding); border-radius: var(--pre-radius); overflow-x: auto; line-height: var(--pre-line-height); margin: var(--pre-before) 0 var(--pre-after); }
+pre code { font-family: var(--pre-font); font-size: var(--pre-size); }
+/* Typst writes its light syntax colours as inline styles; only !important beats them. */
+pre span[style*="#d73948"] { color: var(--syn-keyword) !important; }
+pre span[style*="#4b69c6"] { color: var(--syn-function) !important; }
+pre span[style*="#198810"] { color: var(--syn-string) !important; }
+pre span[style*="#b60157"] { color: var(--syn-constant) !important; }
+pre span[style*="#74747c"] { color: var(--syn-comment) !important; }
+pre span[style*="#1d6c76"] { color: var(--syn-type) !important; }
+pre span[style*="#8b41b1"] { color: var(--syn-other) !important; }
+pre.mermaid { background: none; text-align: center; }
+
+/* tables */
+table { border-collapse: collapse; display: block; overflow-x: auto; max-width: 100%; margin: var(--table-before) 0 var(--table-after); font-family: var(--table-font); font-size: var(--table-size); color: var(--table-color); }
+th, td { padding: var(--table-padding); text-align: left; border-bottom: 1px solid var(--table-border); }
+th { color: var(--table-head-color); font-weight: var(--table-head-weight); }
+tbody tr:nth-child(odd) { background: var(--table-odd-bg); }
+tbody tr:nth-child(even) { background: var(--table-even-bg); }
+.post-table { display: table; width: 100%; }
+.post-table th { text-align: center; }
+.post-table a { text-decoration: none; }
+.post-table a:hover { text-decoration: underline; }
+.post-table time { white-space: nowrap; }
+
+/* sidebar */
+.sidebar {
+  position: fixed; inset: 0 auto 0 0; z-index: 20;
+  width: var(--page-sidebar-width);
+  display: flex; flex-direction: column; align-items: center;
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  background: var(--sidebar-bg); border-right: 1px solid var(--sidebar-border);
+  color: var(--sidebar-color); text-align: center;
+  font-family: var(--sidebar-font); font-size: var(--sidebar-size);
+}
+.avatar { width: var(--sidebar-avatar-size); height: var(--sidebar-avatar-size); border-radius: 50%; border: 2px solid var(--sidebar-avatar-border); object-fit: cover; }
+.site-title { margin-top: var(--space-3); color: var(--site-title-color); font: var(--site-title-weight) var(--site-title-size)/var(--body-line-height) var(--site-title-font); letter-spacing: var(--site-title-letter-spacing); text-decoration: none; }
+.tagline { margin: var(--space-1) 0 var(--space-4); color: var(--sidebar-tagline-color); font-style: italic; font-size: var(--sidebar-tagline-size); }
+.sidebar nav { width: 100%; display: flex; flex-direction: column; }
+.sidebar nav a { padding: var(--space-2) var(--space-3); border-radius: var(--sidebar-radius); color: var(--sidebar-color); text-decoration: none; text-align: left; }
+.sidebar nav a:hover { background: var(--sidebar-hover-bg); }
+.sidebar nav a[aria-current] { color: var(--sidebar-active); }
+.sidebar-bottom { margin-top: auto; display: flex; gap: var(--space-3); align-items: center; }
+.sidebar-bottom a, .theme-toggle { color: var(--sidebar-color); display: flex; padding: 0; }
+button { font: inherit; background: none; border: 0; cursor: pointer; color: inherit; }
+.topbar { display: none; }
+.scrim { display: none; }
+
+/* main */
+.main { margin-left: var(--page-sidebar-width); min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; width: 100%; max-width: calc(var(--page-content-width) + var(--page-toc-width) + var(--space-5) * 2); margin: 0 auto; padding: var(--space-5) var(--space-4); }
+footer { border-top: 1px solid var(--page-border); padding: var(--space-3) var(--space-4); font-family: var(--meta-font); font-size: var(--meta-size); color: var(--meta-color); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); }
+footer p { margin: 0; }
+.archive { list-style: none; padding: 0; }
+.archive time { color: var(--meta-color); margin-right: var(--space-3); }
+
+/* post */
+.post { display: grid; grid-template-columns: minmax(0, var(--page-content-width)); column-gap: var(--space-5); }
+.post-meta { color: var(--meta-color); font-family: var(--meta-font); font-size: var(--meta-size); }
+.post-tail { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--page-border); font-family: var(--meta-font); font-size: var(--meta-size); color: var(--meta-color); }
+.toc { font-family: var(--toc-font); font-size: var(--toc-size); border: 1px solid var(--toc-border); border-radius: var(--toc-radius); padding: var(--toc-padding); margin-bottom: var(--space-4); }
+.toc summary { color: var(--toc-head-color); cursor: pointer; }
+.toc ul { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
+.toc li { padding: var(--space-1) 0; line-height: var(--toc-line-height); }
+.toc .toc-l2 { padding-left: var(--space-3); }
+.toc .toc-l3 { padding-left: var(--space-4); }
+.toc a { color: var(--toc-color); text-decoration: none; }
+.toc a:hover { color: var(--toc-active); }
+
+@media (min-width: 1200px) {
+  .post { grid-template-columns: minmax(0, var(--page-content-width)) var(--page-toc-width); }
+  .post > * { grid-column: 1; }
+  .post > .toc {
+    grid-column: 2; grid-row: 1 / span 3; align-self: start;
+    position: sticky; top: var(--space-4); max-height: calc(100vh - var(--space-5)); overflow-y: auto;
+    border: 0; border-left: 1px solid var(--toc-border); border-radius: 0; margin: 0;
+  }
+  /* The TOC is a collapsed <details> so it stays out of the way on phones; here it is always shown. */
+  .toc::details-content { content-visibility: visible; height: auto; }
+  .toc summary { list-style: none; }
+}
+
+@media (max-width: 849px) {
+  .topbar {
+    display: flex; align-items: center; gap: var(--space-3);
+    position: sticky; top: 0; z-index: 10; height: 3rem; padding: 0 var(--space-3);
+    background: var(--page-topbar-bg); backdrop-filter: blur(8px); border-bottom: 1px solid var(--page-border);
+  }
+  .topbar a { color: var(--page-topbar-color); text-decoration: none; }
+  .menu-toggle { font-size: 1.3rem; }
+  .sidebar { transform: translateX(-100%); transition: transform 0.2s; }
+  .sidebar-open .sidebar { transform: none; }
+  .sidebar-open .scrim { display: block; position: fixed; inset: 0; z-index: 15; background: var(--page-scrim); }
+  .main { margin-left: 0; }
+  main { padding: var(--space-4) var(--space-3); }
+  body { font-size: calc(var(--body-size) * 0.95); }
+}

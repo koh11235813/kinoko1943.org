@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>デザインの編集</title>
+<link rel="icon" href="/assets/img/favicons/favicon.ico">
+<link rel="stylesheet" href="/__edit/editor.css">
+<script src="/__edit/editor.js" defer></script>
+</head>
+<body>
+<header class="toolbar">
+  <div class="seg" id="mode">
+    <button data-v="select" class="on" title="クリックした要素のスタイルを選ぶ">選択</button>
+    <button data-v="browse" title="リンクをたどってページを移動する">操作</button>
+  </div>
+  <div class="seg" id="device">
+    <button data-v="1280px" class="on" title="目次が横に並ぶ幅 (1200px 以上)">デスクトップ</button>
+    <button data-v="820px">タブレット</button>
+    <button data-v="390px">スマホ</button>
+  </div>
+  <div class="seg" id="scheme">
+    <button data-v="dark" class="on">ダーク</button>
+    <button data-v="light">ライト</button>
+  </div>
+  <span class="path" id="zoom" title="キャンバスに収まるよう縮小しています"></span>
+  <span class="path" id="path"></span>
+  <span class="spacer"></span>
+  <button id="undo" title="取り消す (⌘Z)" disabled>↶</button>
+  <button id="redo" title="やり直す (⇧⌘Z)" disabled>↷</button>
+  <span class="status" id="status">保存済み</span>
+  <button id="revert" disabled>元に戻す</button>
+  <button id="save" class="primary" disabled title="保存 (⌘S)">保存</button>
+</header>
+<div class="work">
+  <div class="stage">
+    <pre class="error" id="error" title="クリックで閉じる" hidden></pre>
+    <iframe id="frame" src="/" style="width: 1280px"></iframe>
+  </div>
+  <aside class="inspector">
+    <div class="head">
+      <label for="style">スタイル</label>
+      <select id="style"></select>
+      <p class="note" id="note"></p>
+    </div>
+    <div id="groups"></div>
+  </aside>
+</div>
+</body>
+</html>

@@ -2,15 +2,9 @@ Claude.md
 GEMINI.md
 .DS_Store
 
-# Jekyll
-.jekyll-cache/
-.jekyll-metadata
-.bundle/
-vendor/
-
 # Build output (built in CI by scripts/build.rb)
-.sass-cache/
 docs/
-_posts/
+docs.tmp/
+docs.old/
 # Cloudflare Workers
 .wrangler/
